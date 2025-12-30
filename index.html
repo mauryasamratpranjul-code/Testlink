@@ -1,0 +1,21 @@
+12.30 8:29 PM
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Camera Access</title>
+</head>
+<body>
+  <h2>Camera Test</h2>
+  <video id="video" width="300" autoplay></video>
+
+  <script>
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => {
+        document.getElementById("video").srcObject = stream;
+      })
+      .catch(err => {
+        alert("Camera permission denied");
+      });
+  </script>
+</body>
+</html>
